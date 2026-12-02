@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -566,16 +565,15 @@ body.started .hero-art {
 }
 
 .info-card h4 {
-  font: 600 18px var(--display);
-  margin-bottom: 9px;
+  font: 600 16px var(--display);
+  margin-bottom: 10px;
 }
 
 .info-card p {
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.8;
-  color: var(--muted);
 }
-
 /* SKILLS */
 
 .skills-section,
@@ -786,6 +784,28 @@ body.started .hero-art {
   margin-top: 22px;
 }
 
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 15px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font: 10px var(--mono);
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.project-link:hover {
+  background: var(--accent);
+  color: #08090a;
+}
+
+.project-link span {
+  font-size: 15px;
+}
+
 /* JOURNEY */
 
 .timeline {
@@ -900,7 +920,7 @@ body.started .hero-art {
 
 .contact-btn:hover {
   background: white;
-  transform: translateX(5px);
+  transform: translateY(-3px);
 }
 
 /* FOOTER */
@@ -913,26 +933,27 @@ footer {
 .footer-inner {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
   align-items: center;
+  gap: 20px;
 }
 
 .footer-inner p {
-  font: 10px var(--mono);
   color: var(--muted);
+  font-size: 11px;
 }
 
-.footer-links {
+.footer-socials {
   display: flex;
   gap: 20px;
 }
 
-.footer-links a {
-  font-size: 12px;
+.footer-socials a {
+  font: 10px var(--mono);
   color: var(--muted);
+  transition: .25s;
 }
 
-.footer-links a:hover {
+.footer-socials a:hover {
   color: var(--accent);
 }
 
@@ -940,89 +961,75 @@ footer {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(30px);
   transition: opacity .8s ease, transform .8s ease;
 }
 
-.reveal.visible {
+.reveal.active {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* CV PRINT */
+/* CV DOCUMENT */
 
-@media print {
-  body * {
-    visibility: hidden !important;
-  }
-
-  #cv-document,
-  #cv-document * {
-    visibility: visible !important;
-  }
-
-  #cv-document {
-    display: block !important;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    padding: 35px;
-    background: white !important;
-    color: #171717 !important;
-    font-family: Arial, sans-serif;
-  }
-
-  #cv-document h1 {
-    font-size: 30px;
-    margin-bottom: 5px;
-  }
-
-  #cv-document h2 {
-    font-size: 15px;
-    border-bottom: 1px solid #aaa;
-    padding-bottom: 5px;
-    margin: 20px 0 9px;
-  }
-
-  #cv-document p,
-  #cv-document li {
-    font-size: 11px;
-    line-height: 1.6;
-  }
-
-  #cv-document ul {
-    padding-left: 18px;
-  }
+.cv-document {
+  display: none;
 }
 
 /* RESPONSIVE */
 
-@media(max-width: 800px) {
+@media(max-width: 900px) {
   .nav-links {
-    display: none;
+    gap: 18px;
+  }
+
+  .hero-grid {
+    gap: 20px;
+  }
+
+  .hero h1 {
+    font-size: 78px;
+  }
+
+  .profile-frame {
+    width: 245px;
+    height: 320px;
+  }
+
+  .intro-grid {
+    gap: 35px;
+  }
+
+  .contact-panel {
+    padding: 45px;
+  }
+}
+
+@media(max-width: 720px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
     position: absolute;
     top: 78px;
     left: 0;
     right: 0;
-    background: #0d0f11;
     padding: 25px 5%;
+    background: #101214;
+    border-bottom: 1px solid var(--line);
+    display: none;
     flex-direction: column;
     align-items: flex-start;
-    border-bottom: 1px solid var(--line);
+    gap: 22px;
   }
 
   .nav-links.open {
     display: flex;
   }
 
-  .menu-btn {
-    display: block;
-  }
-
   .hero {
-    min-height: auto;
-    padding: 140px 0 75px;
+    padding-top: 130px;
   }
 
   .hero-grid {
@@ -1164,9 +1171,6 @@ footer {
       <div class="loader-progress"></div>
     </div>
   </div>
-</div>
-
-<div class="container">
 </div>
 
 <!-- NAVIGATION -->
@@ -1466,6 +1470,7 @@ footer {
 
     <div class="projects-grid">
 
+      <!-- PROJECT 01 -->
       <article class="project-card reveal">
         <div class="project-visual">
           <div class="visual-window">
@@ -1496,6 +1501,7 @@ footer {
         </div>
       </article>
 
+      <!-- PROJECT 02 -->
       <article class="project-card reveal">
         <div class="project-visual purple">
           <div class="visual-window">
@@ -1528,6 +1534,7 @@ footer {
         </div>
       </article>
 
+      <!-- PROJECT 03 -->
       <article class="project-card reveal">
         <div class="project-visual blue">
           <div class="visual-window">
@@ -1535,7 +1542,6 @@ footer {
             <div class="visual-line"></div>
             <div class="visual-highlight"></div>
             <div class="visual-line short"></div>
-            <div class="visual-line"></div>
           </div>
         </div>
 
@@ -1558,6 +1564,7 @@ footer {
         </div>
       </article>
 
+      <!-- PROJECT 04 -->
       <article class="project-card reveal">
         <div class="project-visual orange">
           <div class="visual-big">WEB.</div>
@@ -1580,6 +1587,80 @@ footer {
             <span>JAVASCRIPT</span>
           </div>
           <div class="project-note">Practice work · Growing collection</div>
+        </div>
+      </article>
+
+      <!-- PROJECT 05: CAMPUS COMPASS -->
+      <article class="project-card reveal">
+        <div class="project-visual blue">
+          <div class="visual-window">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <div class="visual-big">CAMPUS.</div>
+            <div class="visual-line"></div>
+            <div class="visual-line short"></div>
+          </div>
+        </div>
+
+        <div class="project-info">
+          <div class="project-top">
+            <span>05 / CAMPUS GUIDE</span>
+            <b>↗</b>
+          </div>
+          <h3>Campus Compass</h3>
+          <p>
+            A student-focused campus guide designed to make it easier
+            to explore university information, discover facilities
+            and find important campus locations.
+          </p>
+          <div class="tags">
+            <span>FLASK</span>
+            <span>PYTHON</span>
+            <span>WEB DEVELOPMENT</span>
+          </div>
+          <div class="project-note">Deployed web project</div>
+          <a class="project-link"
+             href="https://campus-compass-9ypv.vercel.app/"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW LIVE WEBSITE ↗
+          </a>
+        </div>
+      </article>
+
+      <!-- PROJECT 06: CAMPUSFIX -->
+      <article class="project-card reveal">
+        <div class="project-visual orange">
+          <div class="visual-window">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <div class="visual-big">FIX.</div>
+            <div class="visual-line"></div>
+            <div class="visual-highlight"></div>
+          </div>
+        </div>
+
+        <div class="project-info">
+          <div class="project-top">
+            <span>06 / ISSUE MANAGEMENT</span>
+            <b>↗</b>
+          </div>
+          <h3>CampusFix</h3>
+          <p>
+            A campus issue reporting and management platform where
+            students can submit problems and administrators can review
+            and manage reported issues.
+          </p>
+          <div class="tags">
+            <span>FLASK</span>
+            <span>PYTHON</span>
+            <span>SQLITE</span>
+          </div>
+          <div class="project-note">Deployed web project</div>
+          <a class="project-link"
+             href="https://campus-fix-navy-nine.vercel.app/"
+             target="_blank"
+             rel="noopener noreferrer">
+            VIEW LIVE WEBSITE ↗
+          </a>
         </div>
       </article>
 
@@ -1675,28 +1756,11 @@ footer {
 
 </main>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container footer-inner">
-    <a href="#home" class="logo">HR<span>.</span></a>
-
-    <p>
-      © <span id="year"></span> HUZAIFA RIZWAN · BUILT WITH CURIOSITY.
-    </p>
-
-    <div class="footer-links">
-      <a href="#about">About</a>
-      <a href="#projects">Work</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</footer>
-
 <!-- CV DOCUMENT -->
-<div id="cv-document" style="display:none;">
+<div id="cv-document" class="cv-document">
 
   <h1>HUZAIFA RIZWAN</h1>
-  <p><strong>BS Computer Science Student</strong></p>
+  <p><strong>BS Computer Science Student | Web Developer | AI Automation Enthusiast</strong></p>
 
   <p>
     Email: 26bscs143@student.hitms.edu.pk<br>
@@ -1708,59 +1772,103 @@ footer {
 
   <h2>PROFILE</h2>
   <p>
-    Computer Science student interested in programming, software development,
-    artificial intelligence, data science and workflow automation.
-    Focused on developing technical foundations through coursework,
-    practice and independent learning.
+    Motivated Computer Science student with practical knowledge of
+    web development, Python, JavaScript, AI workflow automation using n8n,
+    and Meta Ads Management. Interested in Artificial Intelligence,
+    Data Science, software development and innovative technology solutions.
+    A quick learner who enjoys exploring new technologies, developing
+    practical projects and continuously improving technical skills.
   </p>
 
   <h2>EDUCATION</h2>
   <p>
     <strong>BS Computer Science</strong><br>
+    HITMS Hyderabad<br>
     Currently pursuing undergraduate studies.
   </p>
 
-  <h2>TECHNICAL SKILLS & LEARNING AREAS</h2>
+  <h2>TECHNICAL SKILLS</h2>
   <ul>
-    <li>Python — learning and practice</li>
-    <li>C++ — programming foundations</li>
-    <li>HTML, CSS and JavaScript — frontend practice</li>
-    <li>Artificial Intelligence — exploring concepts</li>
-    <li>Data Science — introductory learning</li>
-    <li>n8n — workflow automation exploration</li>
-    <li>Meta Ads Management — learning digital marketing concepts</li>
-    <li>Management — interest in planning and organization</li>
+    <li>Web Development — HTML, CSS and JavaScript</li>
+    <li>Python Programming — programming fundamentals and problem-solving</li>
+    <li>AI Workflow Automation — n8n and workflow design</li>
+    <li>Meta Ads Management — digital advertising and campaign management</li>
+    <li>C++ Programming — currently learning programming concepts and problem-solving</li>
+    <li>Responsive Website Development</li>
+    <li>Basic Programming Logic and Algorithm Development</li>
   </ul>
 
-  <h2>ACADEMIC & LEARNING PROJECTS</h2>
+  <h2>COURSES & CURRENT LEARNING</h2>
   <ul>
-    <li>
-      <strong>AI Chatbot Workflow:</strong>
-      Introductory exploration of chatbot concepts and workflow automation.
-    </li>
-    <li>
-      <strong>Python Practice Collection:</strong>
-      Exercises involving variables, conditions, loops and lists.
-    </li>
-    <li>
-      <strong>Student Result Management:</strong>
-      Academic project focused on structured student and result records.
-    </li>
-    <li>
-      <strong>Responsive Web Experiments:</strong>
-      Practice with HTML, CSS, JavaScript and responsive layouts.
-    </li>
+    <li>Artificial Intelligence and Data Science — currently pursuing a course</li>
+    <li>C++ Programming — currently studying</li>
+    <li>AI Automation and n8n Workflow Development</li>
+    <li>Continuous learning in programming and modern web technologies</li>
+  </ul>
+
+  <h2>PROJECTS</h2>
+
+  <p>
+    <strong>1. Campus Compass — Student Campus Guide</strong><br>
+    Developed a campus guide website that helps students explore
+    campus information, departments, facilities and important locations.<br>
+    Live Project:
+    <a href="https://campus-compass-9ypv.vercel.app/" target="_blank">
+      campus-compass-9ypv.vercel.app
+    </a>
+  </p>
+
+  <p>
+    <strong>2. CampusFix — Campus Issue Reporting System</strong><br>
+    Developed a campus issue reporting and management platform
+    designed to help users report campus-related problems.<br>
+    Live Project:
+    <a href="https://campus-fix-navy-nine.vercel.app/" target="_blank">
+      campus-fix-navy-nine.vercel.app
+    </a>
+  </p>
+
+  <p>
+    <strong>3. AI Chatbot Workflow</strong><br>
+    Explored chatbot concepts and AI-powered workflow automation.
+  </p>
+
+  <p>
+    <strong>4. Python Practice Collection</strong><br>
+    Practiced Python programming concepts including variables,
+    conditions, loops and lists.
+  </p>
+
+  <p>
+    <strong>5. Student Result Management System</strong><br>
+    Academic project focused on organizing student information
+    and result records.
+  </p>
+
+  <p>
+    <strong>6. Responsive Web Experiments</strong><br>
+    Practiced building responsive website layouts using
+    HTML, CSS and JavaScript.
+  </p>
+
+  <h2>PERSONAL STRENGTHS</h2>
+  <ul>
+    <li>Quick Learner — able to understand and learn new concepts, tools and technologies quickly.</li>
+    <li>Adaptability — comfortable with new challenges and learning environments.</li>
+    <li>Problem-Solving — interested in finding practical solutions to technical problems.</li>
+    <li>Self-Motivated — eager to learn new skills and improve existing knowledge.</li>
+    <li>Creative Thinking — enjoys exploring new ideas and developing solutions.</li>
+    <li>Management and Organization — interested in planning and organizing tasks.</li>
   </ul>
 
   <h2>INTERESTS</h2>
   <p>
-    Software Development, Artificial Intelligence, Data Science,
-    Automation, Web Development, Creative Design and Technology.
+    Artificial Intelligence, Data Science, Web Development,
+    Software Development, AI Automation, Digital Marketing,
+    Creative Design and Emerging Technologies.
   </p>
 
 </div>
-
-<script>
 /* YEAR */
 
 document.getElementById("year").textContent =
@@ -1801,7 +1909,7 @@ navLinks.querySelectorAll("a").forEach(link => {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
+      entry.target.classList.add("active");
       observer.unobserve(entry.target);
     }
   });
@@ -1819,6 +1927,7 @@ document.querySelectorAll(".reveal").forEach((element, index) => {
 function downloadCV() {
   window.print();
 }
+
 </script>
 
 </body>
