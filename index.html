@@ -978,65 +978,64 @@ footer {
 
 /* CV PRINT */
 
+/* CV PRINT */
+
 @media print {
   @page {
     size: A4;
-    margin: 12mm;
+    margin: 7mm;
   }
 
-  body * {
-    visibility: hidden !important;
-  }
-
-  #cv-document,
-  #cv-document * {
-    visibility: visible !important;
+  body > *:not(#cv-document) {
+    display: none !important;
   }
 
   #cv-document {
     display: block !important;
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
+    position: static !important;
     width: 100% !important;
+    margin: 0 !important;
     padding: 0 !important;
     background: white !important;
     color: black !important;
     font-family: Arial, sans-serif !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
   }
 
   #cv-document h1 {
-    font-size: 25px !important;
-    margin-bottom: 8px !important;
+    font-size: 18px !important;
+    margin: 0 0 3px !important;
     color: black !important;
   }
 
   #cv-document h2 {
-    font-size: 15px !important;
-    margin-top: 15px !important;
-    margin-bottom: 7px !important;
-    padding-bottom: 4px !important;
+    font-size: 9px !important;
+    margin: 7px 0 3px !important;
+    padding-bottom: 2px !important;
     border-bottom: 1px solid #444 !important;
     color: black !important;
+    break-after: avoid;
   }
 
   #cv-document p,
   #cv-document li {
-    font-size: 10.5px !important;
-    line-height: 1.5 !important;
+    font-size: 8px !important;
+    line-height: 1.15 !important;
     color: #222 !important;
+    margin: 2px 0 !important;
   }
 
   #cv-document ul {
-    padding-left: 20px !important;
+    padding-left: 14px !important;
+    margin: 2px 0 !important;
   }
 
   #cv-document a {
     color: black !important;
     text-decoration: none !important;
   }
-}  
-
+}
 /* RESPONSIVE */
 
 @media(max-width: 900px) {
